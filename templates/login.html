@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar sesión · Billetera IA{% endblock %}
+{% block content %}
+    <section class="surface auth-card" aria-labelledby="titulo-login">
+        <h1 id="titulo-login">Inicia sesión</h1>
+        <p class="muted">Ingresa a tu billetera para registrar y revisar tus movimientos.</p>
+        <form class="auth-form" method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            <div>
+                <label for="{{ form.username.id_for_label }}">Usuario</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+            <div>
+                <label for="{{ form.password.id_for_label }}">Contraseña</label>
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+            <button class="primary focus-visible:ring-2" type="submit">Entrar</button>
+        </form>
+    </section>
+{% endblock %}

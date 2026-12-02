@@ -1,0 +1,17 @@
+<div id="totales"{% if oob %} hx-swap-oob="outerHTML"{% endif %}>
+    <p class="week-date">{{ lunes|date:'j M' }} – {{ domingo|date:'j M Y' }}</p>
+    <dl class="totals grid gap-2 sm:gap-3" aria-label="Totales de la semana" aria-live="polite">
+        <div class="total balance">
+            <dt>Balance neto</dt>
+            <dd>S/ {{ totales.saldo }}</dd>
+        </div>
+        <div class="total income">
+            <dt>Total ingresos</dt>
+            <dd>S/ {{ totales.ingresos }}</dd>
+        </div>
+        <div class="total expense">
+            <dt>Total gastos</dt>
+            <dd>S/ {{ totales.gastos }}</dd>
+        </div>
+    </dl>
+</div>

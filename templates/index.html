@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block hero %}
+    <div class="shell week">
+        <h1>Esta semana</h1>
+        {% include 'parciales/totales.html' %}
+    </div>
+{% endblock %}
+{% block content %}
+    {% include 'parciales/registro.html' %}
+    {% include 'parciales/movimientos.html' %}
+{% endblock %}

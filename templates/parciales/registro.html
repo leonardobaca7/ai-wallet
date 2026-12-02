@@ -1,0 +1,26 @@
+<section id="registro" class="surface entry" aria-labelledby="titulo-registro">
+    <h2 id="titulo-registro">Nuevo movimiento</h2>
+    <p class="muted">Cuéntanos qué ingresó o en qué gastaste, en soles.</p>
+    <form method="post" action="{% url 'registrar' %}"
+          hx-post="{% url 'registrar' %}" hx-target="#registro" hx-swap="outerHTML"
+          hx-sync="body:drop" hx-disabled-elt="find button[type='submit']">
+        {% csrf_token %}
+        {{ form.solicitud_id }}
+        <label class="visually-hidden" for="{{ form.frase.id_for_label }}">{{ form.frase.label }}</label>
+        {{ form.frase }}
+        <div id="registro-estado" aria-live="polite">
+            {{ form.non_field_errors }}
+            {{ form.frase.errors }}
+            {% if aviso_registro %}<p class="notice" role="status">{{ aviso_registro }}</p>{% endif %}
+        </div>
+        <div class="entry-actions">
+            <button class="secondary" type="button" data-dictado aria-pressed="false">
+                {% include 'parciales/icono_mic.html' %}<span>Dictar</span>
+            </button>
+            <button class="primary focus-visible:ring-2" type="submit">
+                <span class="ready">Registrar</span><span class="busy">Registrando…</span>
+            </button>
+        </div>
+        <p class="voice-status muted" data-voz-estado role="status" hidden></p>
+    </form>
+</section>

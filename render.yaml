@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: billetera-ia
+    runtime: python
+    plan: free
+    buildCommand: bash ./build.sh
+    startCommand: gunicorn billetera.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 60
+    healthCheckPath: /salud/
+    envVars:
+      - key: PYTHON_VERSION
+        value: '3.13.11'
+      - key: DEBUG
+        value: 'False'
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CRON_TOKEN
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
