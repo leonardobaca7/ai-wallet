@@ -78,7 +78,7 @@ Se admiten `localhost`, `127.0.0.1` y `[::1]` para desarrollo. En Render, Django
 
 Los archivos completos son [`models.py`](movimientos/models.py), [`admin.py`](movimientos/admin.py) y [`services.py`](movimientos/services.py). El modelo almacena importes positivos en PEN. El UUID `solicitud_id` evita registrar dos veces un reenvío del mismo formulario. Las cuentas autorizadas comparten una sola billetera.
 
-`google-genai` solicita respuestas estructuradas y Pydantic valida importe, categoría, descripción y extensión del análisis. Se mantiene el identificador `gemini-2.5-flash` solicitado. Desde el 1 de diciembre de 2026, Google redirige esas llamadas a `gemini-3.5-flash-lite`. Usa un proyecto con acceso al nivel gratuito y ajusta el uso a las cuotas. Google indica que puede usar el contenido del nivel gratuito para mejorar sus productos. [Retirada del modelo](https://aistudio.google.com/docs/deprecations#gemini-2.5-flash-models) · [Precios y nivel gratuito](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
+`google-genai` solicita respuestas estructuradas a `gemini-3.5-flash-lite` y Pydantic valida importe, categoría, descripción y extensión del análisis. Usa un proyecto con acceso al nivel gratuito y ajusta el uso a las cuotas. Google indica que puede usar el contenido del nivel gratuito para mejorar sus productos. [Precios y nivel gratuito](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
 
 ## 4. Vistas y rutas
 

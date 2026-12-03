@@ -39,7 +39,7 @@ class BilleteraTests(TestCase):
 
     def respuesta_gemini(self, datos):
         def responder(request):
-            self.assertIn("gemini-2.5-flash:generateContent", request.url.path)
+            self.assertIn("gemini-3.5-flash-lite:generateContent", request.url.path)
             cuerpo = json.loads(request.content)
             config = cuerpo["generationConfig"]
             self.assertEqual(config["responseMimeType"], "application/json")
